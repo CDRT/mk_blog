@@ -138,6 +138,9 @@ The rest of the file is one `SettingName,Value` pair per line, using the WMI set
 
 Set `$SecretKey` at the top of each script to the passphrase used when generating its .ini file.
 
+!!! tip
+    Both scripts and a README with the task sequence layout can be downloaded from my GitHub [here](https://github.com/philjorgensen/ConfigMgr/tree/main/OSD/Lenovo-BIOS-Config).
+
 ??? example "Set-Svp.ps1"
 
     ```powershell

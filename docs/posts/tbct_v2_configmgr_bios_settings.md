@@ -15,7 +15,7 @@ Using the Lenovo.BIOS.Config PowerShell module in a Configuration Manager child 
 
 An [earlier post](tbct_v2_intune_svp.md) covered changing an existing supervisor password with Intune. This post uses the same module in a ConfigMgr child task sequence for devices that don't have a supervisor password yet.
 
-A supervisor password can only be set programmatically for the first time while the device is booted in [System Deployment Boot Mode](https://docs.lenovocdrt.com/ref/bios/sdbm/) (SDBM). The child task sequence detects SDBM and an existing password, then:
+A supervisor password can only be set programmatically for the first time while the device is booted in [System Deployment Boot Mode](https://docs.lenovocdrt.com/ref/bios/sdbm/) (SDBM). When the device is booted in SDBM and has no supervisor password, the child task sequence runs these steps:
 
 1. **Set Initial Supervisor Password**: `Set-Svp.ps1` imports `svp.ini` with `Import-LnvPasswordChangeFile`.
 2. **Restart Computer**: the new supervisor password takes effect after a restart.
@@ -69,7 +69,7 @@ Install-Script 'ThinkBiosConfigUI'
 Install-Module 'Lenovo.BIOS.Config'
 ```
 
-The GUI is also available as a [direct download](https://download.lenovo.com/cdrt/tools/tbct_2.0.3_1.0.3.zip). Unzip it to a local folder and run the script from an elevated terminal.
+The GUI is also available as a direct download. The current download link is in [Install the GUI](https://docs.lenovocdrt.com/guides/tbct_v2/#install-the-gui) in the Think BIOS Config Tool V2 guide.
 
 Launch the GUI with `ThinkBIOSConfigUI` from an elevated PowerShell session. It imports `Lenovo.BIOS.Config` automatically, or installs it from the PowerShell Gallery if it's missing. Install locations and optional dependencies are covered in [Getting started](https://docs.lenovocdrt.com/guides/tbct_v2/#getting-started) in the Think BIOS Config Tool V2 guide.
 

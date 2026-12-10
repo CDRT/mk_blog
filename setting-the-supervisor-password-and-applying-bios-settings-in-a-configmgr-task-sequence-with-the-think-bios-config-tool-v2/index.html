@@ -1,0 +1,1617 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ideas for managing Lenovo devices in the corporate environment.">
+      
+      
+      
+        <link rel="canonical" href="https://blog.lenovocdrt.com/setting-the-supervisor-password-and-applying-bios-settings-in-a-configmgr-task-sequence-with-the-think-bios-config-tool-v2/">
+      
+      
+        <link rel="prev" href="../deploying-the-lenovo-usb30-lan-driver-for-docks-with-intune/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/fav/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Setting the Supervisor Password and Applying BIOS Settings in a ConfigMgr Task Sequence With the Think BIOS Config Tool V2 - ThinkDeploy Blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Work+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Work Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-8K4B4NPHZB"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-8K4B4NPHZB",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-8K4B4NPHZB",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#overview" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ThinkDeploy Blog" class="md-header__button md-logo" aria-label="ThinkDeploy Blog" data-md-component="logo">
+      
+  <img src="../img/CDRT-REV-Red_s.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ThinkDeploy Blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Setting the Supervisor Password and Applying BIOS Settings in a ConfigMgr Task Sequence With the Think BIOS Config Tool V2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="blue-grey" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ThinkDeploy Blog" class="md-nav__button md-logo" aria-label="ThinkDeploy Blog" data-md-component="logo">
+      
+  <img src="../img/CDRT-REV-Red_s.png" alt="logo">
+
+    </a>
+    ThinkDeploy Blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feed.xml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2024/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2022/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2021/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2020/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2019/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2019
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2018/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2018
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/2017/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2017
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href=".." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+              <div class="md-post__authors md-typeset">
+                
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="../img/fav/avatar.png" alt="Philip Jorgensen">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        
+                          Philip Jorgensen
+                        
+                      </strong>
+                      <br>
+                      Deployment Expert
+                    </span>
+                  </div>
+                
+              </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-10 00:00:00+00:00" class="md-ellipsis">December 10, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              11 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+            
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-the-package-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the Package Source
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build the Package Source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-the-think-bios-config-tool-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the Think BIOS Config Tool V2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-svpini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate svp.ini
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-tbcsettingsini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate tbcsettings.ini
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Scripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-import-biossettingsps1-reads-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Import-BiosSettings.ps1 Reads the Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-the-child-task-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the Child Task Sequence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build the Child Task Sequence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steps-and-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps and Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-initial-supervisor-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set Initial Supervisor Password
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#import-bios-settings-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import BIOS Settings File
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+
+
+  <h1>Setting the Supervisor Password and Applying BIOS Settings in a ConfigMgr Task Sequence With the Think BIOS Config Tool V2</h1>
+
+<p>Using the Lenovo.BIOS.Config PowerShell module in a Configuration Manager child task sequence to set an initial BIOS supervisor password in System Deployment Boot Mode, then apply a Think BIOS Config Tool V2 settings file. Everything runs from a single package that carries the module, the encrypted .ini files, and two small scripts.</p>
+<!-- more -->
+
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">#</a></h2>
+<p>An <a href="../changing-the-bios-supervisor-password-with-intune-and-the-think-bios-config-tool-v2/">earlier post</a> covered changing an existing supervisor password with Intune. This post uses the same module in a ConfigMgr child task sequence for devices that don't have a supervisor password yet.</p>
+<p>A supervisor password can only be set programmatically for the first time while the device is booted in <a href="https://docs.lenovocdrt.com/ref/bios/sdbm/">System Deployment Boot Mode</a> (SDBM). When the device is booted in SDBM and has no supervisor password, the child task sequence runs these steps:</p>
+<ol>
+<li><strong>Set Initial Supervisor Password</strong>: <code>Set-Svp.ps1</code> imports <code>svp.ini</code> with <code>Import-LnvPasswordChangeFile</code>.</li>
+<li><strong>Restart Computer</strong>: the new supervisor password takes effect after a restart.</li>
+<li><strong>Import BIOS Settings File</strong>: <code>Import-BiosSettings.ps1</code> imports <code>tbcsettings.ini</code> with <code>Import-LnvWmiSettings</code>, authenticating with the new password.</li>
+</ol>
+<p>The password step and the settings step stay separate because the restart has to sit between them.</p>
+<p>The child task sequence fits two scenarios:</p>
+<ul>
+<li><strong>Bare metal OSD:</strong> add it to the parent task sequence in WinPE, after the disk is formatted.</li>
+<li><strong>Existing devices:</strong> deploy it to devices that already run the ConfigMgr client. BitLocker is suspended and resumed around the BIOS changes, and those steps only run in the full OS.</li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
+<ul>
+<li>Think BIOS Config Tool V2 and the <code>Lenovo.BIOS.Config</code> module on an admin workstation, to generate the .ini files.</li>
+<li>Target devices with <strong>no</strong> supervisor password set, booted in SDBM for the password step.</li>
+<li>A ConfigMgr package (no program required) to hold the module, scripts and .ini files.</li>
+<li>For bare metal OSD, a boot image with PowerShell support (WinPE-PowerShell and its dependencies).</li>
+</ul>
+<h2 id="build-the-package-source">Build the Package Source<a class="headerlink" href="#build-the-package-source" title="Permanent link">#</a></h2>
+<p>Download the module into the package source folder with <code>Save-Module</code>. The scripts load it from the package, so devices don't need to reach the PowerShell Gallery during the task sequence.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">Save-Module</span> <span class="n">-Name</span> <span class="n">Lenovo</span><span class="p">.</span><span class="n">BIOS</span><span class="p">.</span><span class="n">Config</span> <span class="n">-Path</span> <span class="s2">"\\&lt;SiteServer&gt;\Content\Lenovo.BIOS.Config"</span>
+</span></code></pre></div>
+<p><strong>Directory structure</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Lenovo.BIOS.Config\
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    Lenovo.BIOS.Config\
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        1.0.3\
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>            ├─ Lenovo.BIOS.Config.psd1
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>            ├─ Lenovo.BIOS.Config.psm1
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>            └─ ...
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    Import-BiosSettings.ps1
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    Set-Svp.ps1
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    svp.ini
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    tbcsettings.ini
+</span></code></pre></div>
+<p>Both .ini files are created with the Think BIOS Config Tool V2 GUI or the <code>Lenovo.BIOS.Config</code> cmdlets.</p>
+<h3 id="install-the-think-bios-config-tool-v2">Install the Think BIOS Config Tool V2<a class="headerlink" href="#install-the-think-bios-config-tool-v2" title="Permanent link">#</a></h3>
+<p>Install the GUI and the module from the PowerShell Gallery in an elevated PowerShell session:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Install-Script</span> <span class="s1">'ThinkBiosConfigUI'</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">Install-Module</span> <span class="s1">'Lenovo.BIOS.Config'</span>
+</span></code></pre></div>
+<p>The GUI is also available as a direct download. The current download link is in <a href="https://docs.lenovocdrt.com/guides/tbct_v2/#install-the-gui">Install the GUI</a> in the Think BIOS Config Tool V2 guide.</p>
+<p>Launch the GUI with <code>ThinkBIOSConfigUI</code> from an elevated PowerShell session. It imports <code>Lenovo.BIOS.Config</code> automatically, or installs it from the PowerShell Gallery if it's missing. Install locations and optional dependencies are covered in <a href="https://docs.lenovocdrt.com/guides/tbct_v2/#getting-started">Getting started</a> in the Think BIOS Config Tool V2 guide.</p>
+<h3 id="generate-svpini">Generate svp.ini<a class="headerlink" href="#generate-svpini" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>GUI:</strong> <strong>Actions</strong> → <strong>Change Password</strong> → leave the current password empty, enter and confirm the new password and an encrypting passphrase → <strong>Create Password Change File</strong>.</li>
+<li>
+<p><strong>CLI:</strong> <code>Export-LnvPasswordChangeFile</code> prompts for the encrypting passphrase, the current supervisor password and the new supervisor password. Leave the current password empty.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">Import-Module</span> <span class="n">Lenovo</span><span class="p">.</span><span class="n">BIOS</span><span class="p">.</span><span class="n">Config</span> <span class="n">-Force</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">Export-LnvPasswordChangeFile</span> <span class="n">-FileLocation</span> <span class="s2">"&lt;PackageSource&gt;\svp.ini"</span> <span class="n">-Type</span> <span class="n">svp</span>
+</span></code></pre></div>
+</li>
+</ul>
+<p>The empty current password matches devices that have no supervisor password yet, so one <code>svp.ini</code> works on every device imaged in SDBM.</p>
+<p>Parameters, prompts and the matching import cmdlet are in the <a href="https://docs.lenovocdrt.com/guides/tbct_v2/tbc_module_reference/#password-management">Password management</a> section of the module reference.</p>
+<h3 id="generate-tbcsettingsini">Generate tbcsettings.ini<a class="headerlink" href="#generate-tbcsettingsini" title="Permanent link">#</a></h3>
+<p>Configure the BIOS settings you want to enforce on a reference device of the target model, then export them with a passphrase:</p>
+<ul>
+<li><strong>GUI:</strong> <strong>Settings</strong> → <strong>Generate INI</strong> → provide the supervisor password and an encrypting passphrase → choose a folder → <strong>Continue</strong>.</li>
+<li>
+<p><strong>CLI:</strong> <code>Export-LnvWmiSettings -Key</code> encrypts the supervisor password into the file and prompts for it.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">Export-LnvWmiSettings</span> <span class="n">-ConfigFile</span> <span class="s2">"&lt;PackageSource&gt;\tbcsettings.ini"</span> <span class="n">-Key</span> <span class="s2">"MyEncryptionKey"</span>
+</span></code></pre></div>
+<p>Add <code>-OnlyChanged</code> to export only the settings you changed and leave out the defaults.</p>
+</li>
+</ul>
+<p>The first line of <code>tbcsettings.ini</code> holds the supervisor password, encrypted with the passphrase. Enter the password <code>svp.ini</code> sets. Full syntax is in the <a href="https://docs.lenovocdrt.com/guides/tbct_v2/tbc_module_reference/#wmi-settings-operations">WMI settings operations</a> section of the module reference.</p>
+<p>The rest of the file is one <code>SettingName,Value</code> pair per line, using the WMI setting names and values for the model it was exported from. The file in this post was exported without <code>-OnlyChanged</code>, so it lists every setting on the reference device, including the ones still at their defaults.</p>
+<details class="example">
+<summary>tbcsettings.ini (excerpt)</summary>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">&lt;EncryptedSupervisorPassword&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">WakeOnLANDock,Enable</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="na">IPv4NetworkStack,Enable</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="na">IPv6NetworkStack,Enable</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="na">UefiPxeBootPriority,IPv4First</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="na">MACAddressPassThrough,Disable</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="na">SecurityChip,Enable</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="na">PhysicalPresenceForTpmClear,Enable</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="na">VirtualizationTechnology,Enable</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="na">VTdFeature,Enable</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="na">SecureBoot,Enable</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="na">Allow3rdPartyUEFICA,Enable</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="na">KernelDMAProtection,Enable</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="na">BootMode,Quick</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="na">BootOrder,USBCD</span><span class="o">:</span><span class="s">USBFDD:NVMe0:USBHDD:PXEBOOT:LENOVOCLOUD</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="na">BootOrderLock,Disable</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="na">KeyboardLayout,English_US</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="na">...</span>
+</span></code></pre></div>
+</details>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>-NoKey</code> exports the settings without an encrypted password. Devices with a supervisor password need the encrypted password in the file, so <code>Import-BiosSettings.ps1</code> can authenticate with <code>$SecretKey</code> during the task sequence.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use the same passphrase for both files. Each script carries its own <code>$SecretKey</code> variable, and one shared value is easier to keep in sync.</p>
+</div>
+<h2 id="the-scripts">The Scripts<a class="headerlink" href="#the-scripts" title="Permanent link">#</a></h2>
+<p>Set <code>$SecretKey</code> at the top of each script to the passphrase used when generating its .ini file.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Both scripts and a README with the task sequence layout can be downloaded from my GitHub <a href="https://github.com/philjorgensen/ConfigMgr/tree/main/OSD/Lenovo-BIOS-Config">here</a>.</p>
+</div>
+<details class="example">
+<summary>Set-Svp.ps1</summary>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c"># --- Secret Key ---</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">$SecretKey</span> <span class="p">=</span> <span class="s2">"secretkey"</span>  <span class="c"># Secret key for decryption - update as needed</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c"># --- Logging ---</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c"># Console output from a "Run PowerShell Script" step is captured in smsts.log</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">function</span> <span class="nb">Write-TSLog</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">{</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">param</span><span class="p">(</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'WARN'</span><span class="p">,</span> <span class="s1">'ERROR'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="p">)</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">Write-Output</span> <span class="p">(</span><span class="s2">"[Set-Svp] {0} [{1}] {2}"</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$Message</span><span class="p">)</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">}</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">Write-TSLog</span> <span class="s2">"Starting supervisor password update. Script root: $PSScriptRoot"</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="c"># 1. Load Lenovo BIOS Config Module</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="k">try</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="p">{</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Searching for Lenovo.BIOS.Config.psd1 under $PSScriptRoot"</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="nv">$ModuleFile</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-Filter</span> <span class="s1">'Lenovo.BIOS.Config.psd1'</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$ModuleFile</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Lenovo.BIOS.Config.psd1 not found under $PSScriptRoot"</span> <span class="p">}</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Importing module: </span><span class="p">$(</span><span class="nv">$ModuleFile</span><span class="p">.</span><span class="n">FullName</span><span class="p">)</span><span class="s2">"</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>    <span class="nb">Import-Module</span> <span class="nv">$ModuleFile</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Force</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Module imported successfully"</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="p">}</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="k">catch</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="p">{</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to load module: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="p">}</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="c"># 2. Verify Password Change File</span>
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="k">try</span>
+</span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="p">{</span>
+</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>    <span class="nv">$passFile</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-Filter</span> <span class="s2">"svp.ini"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$passFile</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"No svp.ini file found in $PSScriptRoot"</span> <span class="p">}</span>
+</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>    <span class="nv">$passFilePath</span> <span class="p">=</span> <span class="nv">$passFile</span><span class="p">.</span><span class="n">FullName</span>
+</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Found password change file: $passFilePath"</span>
+</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a><span class="p">}</span>
+</span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="k">catch</span>
+</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a><span class="p">{</span>
+</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to locate password change file: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-6-49"><a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="p">}</span>
+</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>
+</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="c"># 3. Import Password Change File</span>
+</span><span id="__span-6-54"><a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="k">try</span>
+</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="p">{</span>
+</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Applying password change file"</span>
+</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>    <span class="nv">$result</span> <span class="p">=</span> <span class="nb">Import-LnvPasswordChangeFile</span> <span class="n">-ConfigFile</span> <span class="nv">$passFilePath</span> <span class="n">-Key</span> <span class="nv">$SecretKey</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</span><span id="__span-6-59"><a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$result</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-TSLog</span> <span class="s2">"Result: </span><span class="p">$((</span><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Out-String</span><span class="p">).</span><span class="n">Trim</span><span class="p">())</span><span class="s2">"</span> <span class="p">}</span>
+</span><span id="__span-6-60"><a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>
+</span><span id="__span-6-61"><a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Password change applied successfully. Exiting with 3010 (reboot required)"</span>
+</span><span id="__span-6-62"><a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>    <span class="n">exit</span> <span class="n">3010</span>
+</span><span id="__span-6-63"><a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a><span class="p">}</span>
+</span><span id="__span-6-64"><a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a><span class="k">catch</span>
+</span><span id="__span-6-65"><a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a><span class="p">{</span>
+</span><span id="__span-6-66"><a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to apply password change file: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-6-67"><a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-6-68"><a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<details class="example">
+<summary>Import-BiosSettings.ps1</summary>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c"># --- Secret Key ---</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$SecretKey</span> <span class="p">=</span> <span class="s2">"secretkey"</span>  <span class="c"># Secret key for decryption - update as needed</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c"># --- Logging ---</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c"># Console output from a "Run PowerShell Script" step is captured in smsts.log</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">function</span> <span class="nb">Write-TSLog</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">{</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">param</span><span class="p">(</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'WARN'</span><span class="p">,</span> <span class="s1">'ERROR'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="p">)</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="nb">Write-Output</span> <span class="p">(</span><span class="s2">"[Import-BiosSettings] {0} [{1}] {2}"</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$Message</span><span class="p">)</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">}</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="nb">Write-TSLog</span> <span class="s2">"Starting BIOS settings import. Script root: $PSScriptRoot"</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="c"># 1. Load Lenovo BIOS Config Module</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="k">try</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="p">{</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Searching for Lenovo.BIOS.Config.psd1 under $PSScriptRoot"</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>    <span class="nv">$ModuleFile</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-Filter</span> <span class="s1">'Lenovo.BIOS.Config.psd1'</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$ModuleFile</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Lenovo.BIOS.Config.psd1 not found under $PSScriptRoot"</span> <span class="p">}</span>
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Importing module: </span><span class="p">$(</span><span class="nv">$ModuleFile</span><span class="p">.</span><span class="n">FullName</span><span class="p">)</span><span class="s2">"</span>
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>    <span class="nb">Import-Module</span> <span class="nv">$ModuleFile</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Force</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Module imported successfully"</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="p">}</span>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="k">catch</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="p">{</span>
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to load module: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="p">}</span>
+</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>
+</span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="c"># 2. Verify BIOS Settings File</span>
+</span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="k">try</span>
+</span><span id="__span-7-40"><a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="p">{</span>
+</span><span id="__span-7-41"><a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>    <span class="nv">$configFile</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-Filter</span> <span class="s2">"tbcsettings.ini"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</span><span id="__span-7-42"><a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$configFile</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"No tbcsettings.ini file found in $PSScriptRoot"</span> <span class="p">}</span>
+</span><span id="__span-7-43"><a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a>    <span class="nv">$configFilePath</span> <span class="p">=</span> <span class="nv">$configFile</span><span class="p">.</span><span class="n">FullName</span>
+</span><span id="__span-7-44"><a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Found BIOS settings file: $configFilePath"</span>
+</span><span id="__span-7-45"><a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="p">}</span>
+</span><span id="__span-7-46"><a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a><span class="k">catch</span>
+</span><span id="__span-7-47"><a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a><span class="p">{</span>
+</span><span id="__span-7-48"><a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to locate BIOS settings file: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-7-49"><a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a><span class="p">}</span>
+</span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>
+</span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a><span class="c"># Without a key, Import-LnvWmiSettings prompts for the current password when one is set,</span>
+</span><span id="__span-7-53"><a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a><span class="c"># which would hang the task sequence</span>
+</span><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a><span class="k">if</span> <span class="p">(</span><span class="no">[string]</span><span class="p">::</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="nv">$SecretKey</span><span class="p">))</span>
+</span><span id="__span-7-55"><a id="__codelineno-7-55" name="__codelineno-7-55" href="#__codelineno-7-55"></a><span class="p">{</span>
+</span><span id="__span-7-56"><a id="__codelineno-7-56" name="__codelineno-7-56" href="#__codelineno-7-56"></a>    <span class="nv">$passwordState</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-CimInstance</span> <span class="n">-Namespace</span> <span class="n">root</span><span class="p">\</span><span class="n">wmi</span> <span class="n">-ClassName</span> <span class="n">Lenovo_BiosPasswordSettings</span><span class="p">).</span><span class="n">PasswordState</span>
+</span><span id="__span-7-57"><a id="__codelineno-7-57" name="__codelineno-7-57" href="#__codelineno-7-57"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$passwordState</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span>
+</span><span id="__span-7-58"><a id="__codelineno-7-58" name="__codelineno-7-58" href="#__codelineno-7-58"></a>    <span class="p">{</span>
+</span><span id="__span-7-59"><a id="__codelineno-7-59" name="__codelineno-7-59" href="#__codelineno-7-59"></a>        <span class="nb">Write-TSLog</span> <span class="s2">"A BIOS password is set on this device but no secret key was provided"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-7-60"><a id="__codelineno-7-60" name="__codelineno-7-60" href="#__codelineno-7-60"></a>        <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-7-61"><a id="__codelineno-7-61" name="__codelineno-7-61" href="#__codelineno-7-61"></a>    <span class="p">}</span>
+</span><span id="__span-7-62"><a id="__codelineno-7-62" name="__codelineno-7-62" href="#__codelineno-7-62"></a><span class="p">}</span>
+</span><span id="__span-7-63"><a id="__codelineno-7-63" name="__codelineno-7-63" href="#__codelineno-7-63"></a>
+</span><span id="__span-7-64"><a id="__codelineno-7-64" name="__codelineno-7-64" href="#__codelineno-7-64"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-65"><a id="__codelineno-7-65" name="__codelineno-7-65" href="#__codelineno-7-65"></a><span class="c"># 3. Import BIOS Settings File</span>
+</span><span id="__span-7-66"><a id="__codelineno-7-66" name="__codelineno-7-66" href="#__codelineno-7-66"></a><span class="c"># -------------------------------------------------</span>
+</span><span id="__span-7-67"><a id="__codelineno-7-67" name="__codelineno-7-67" href="#__codelineno-7-67"></a><span class="k">try</span>
+</span><span id="__span-7-68"><a id="__codelineno-7-68" name="__codelineno-7-68" href="#__codelineno-7-68"></a><span class="p">{</span>
+</span><span id="__span-7-69"><a id="__codelineno-7-69" name="__codelineno-7-69" href="#__codelineno-7-69"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Applying BIOS settings file"</span>
+</span><span id="__span-7-70"><a id="__codelineno-7-70" name="__codelineno-7-70" href="#__codelineno-7-70"></a>    <span class="nv">$importParams</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">ConfigFile</span> <span class="p">=</span> <span class="nv">$configFilePath</span> <span class="p">}</span>
+</span><span id="__span-7-71"><a id="__codelineno-7-71" name="__codelineno-7-71" href="#__codelineno-7-71"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="no">[string]</span><span class="p">::</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="nv">$SecretKey</span><span class="p">))</span> <span class="p">{</span> <span class="nv">$importParams</span><span class="p">.</span><span class="n">Key</span> <span class="p">=</span> <span class="nv">$SecretKey</span> <span class="p">}</span>
+</span><span id="__span-7-72"><a id="__codelineno-7-72" name="__codelineno-7-72" href="#__codelineno-7-72"></a>
+</span><span id="__span-7-73"><a id="__codelineno-7-73" name="__codelineno-7-73" href="#__codelineno-7-73"></a>    <span class="c"># Import-LnvWmiSettings catches its own exceptions and writes them to the output stream,</span>
+</span><span id="__span-7-74"><a id="__codelineno-7-74" name="__codelineno-7-74" href="#__codelineno-7-74"></a>    <span class="c"># so collect everything as text and read the outcome from the "Saving:" line</span>
+</span><span id="__span-7-75"><a id="__codelineno-7-75" name="__codelineno-7-75" href="#__codelineno-7-75"></a>    <span class="nv">$result</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Import-LnvWmiSettings</span> <span class="nv">@importParams</span> <span class="n">2</span><span class="p">&gt;&amp;</span><span class="n">1</span> <span class="p">|</span> <span class="nb">Out-String</span><span class="p">).</span><span class="n">Trim</span><span class="p">()</span>
+</span><span id="__span-7-76"><a id="__codelineno-7-76" name="__codelineno-7-76" href="#__codelineno-7-76"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$result</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-TSLog</span> <span class="s2">"Result:</span><span class="se">`r`n</span><span class="s2">$result"</span> <span class="p">}</span>
+</span><span id="__span-7-77"><a id="__codelineno-7-77" name="__codelineno-7-77" href="#__codelineno-7-77"></a>
+</span><span id="__span-7-78"><a id="__codelineno-7-78" name="__codelineno-7-78" href="#__codelineno-7-78"></a>    <span class="nv">$saveResult</span> <span class="p">=</span> <span class="no">[regex]</span><span class="p">::</span><span class="n">Match</span><span class="p">(</span><span class="nv">$result</span><span class="p">,</span> <span class="s1">'Saving:\s*(.+)'</span><span class="p">).</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+</span><span id="__span-7-79"><a id="__codelineno-7-79" name="__codelineno-7-79" href="#__codelineno-7-79"></a><span class="p">}</span>
+</span><span id="__span-7-80"><a id="__codelineno-7-80" name="__codelineno-7-80" href="#__codelineno-7-80"></a><span class="k">catch</span>
+</span><span id="__span-7-81"><a id="__codelineno-7-81" name="__codelineno-7-81" href="#__codelineno-7-81"></a><span class="p">{</span>
+</span><span id="__span-7-82"><a id="__codelineno-7-82" name="__codelineno-7-82" href="#__codelineno-7-82"></a>    <span class="nb">Write-TSLog</span> <span class="s2">"Failed to apply BIOS settings file: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83" href="#__codelineno-7-83"></a>    <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84" href="#__codelineno-7-84"></a><span class="p">}</span>
+</span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85" href="#__codelineno-7-85"></a>
+</span><span id="__span-7-86"><a id="__codelineno-7-86" name="__codelineno-7-86" href="#__codelineno-7-86"></a><span class="k">switch</span> <span class="p">(</span><span class="nv">$saveResult</span><span class="p">)</span>
+</span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87" href="#__codelineno-7-87"></a><span class="p">{</span>
+</span><span id="__span-7-88"><a id="__codelineno-7-88" name="__codelineno-7-88" href="#__codelineno-7-88"></a>    <span class="s1">'Success'</span>
+</span><span id="__span-7-89"><a id="__codelineno-7-89" name="__codelineno-7-89" href="#__codelineno-7-89"></a>    <span class="p">{</span>
+</span><span id="__span-7-90"><a id="__codelineno-7-90" name="__codelineno-7-90" href="#__codelineno-7-90"></a>        <span class="nb">Write-TSLog</span> <span class="s2">"BIOS settings applied successfully. Exiting with 3010 (reboot required)"</span>
+</span><span id="__span-7-91"><a id="__codelineno-7-91" name="__codelineno-7-91" href="#__codelineno-7-91"></a>        <span class="n">exit</span> <span class="n">3010</span>
+</span><span id="__span-7-92"><a id="__codelineno-7-92" name="__codelineno-7-92" href="#__codelineno-7-92"></a>    <span class="p">}</span>
+</span><span id="__span-7-93"><a id="__codelineno-7-93" name="__codelineno-7-93" href="#__codelineno-7-93"></a>    <span class="s1">'No settings modified.'</span>
+</span><span id="__span-7-94"><a id="__codelineno-7-94" name="__codelineno-7-94" href="#__codelineno-7-94"></a>    <span class="p">{</span>
+</span><span id="__span-7-95"><a id="__codelineno-7-95" name="__codelineno-7-95" href="#__codelineno-7-95"></a>        <span class="nb">Write-TSLog</span> <span class="s2">"BIOS settings already match the settings file. Exiting with 0"</span>
+</span><span id="__span-7-96"><a id="__codelineno-7-96" name="__codelineno-7-96" href="#__codelineno-7-96"></a>        <span class="n">exit</span> <span class="n">0</span>
+</span><span id="__span-7-97"><a id="__codelineno-7-97" name="__codelineno-7-97" href="#__codelineno-7-97"></a>    <span class="p">}</span>
+</span><span id="__span-7-98"><a id="__codelineno-7-98" name="__codelineno-7-98" href="#__codelineno-7-98"></a>    <span class="k">default</span>
+</span><span id="__span-7-99"><a id="__codelineno-7-99" name="__codelineno-7-99" href="#__codelineno-7-99"></a>    <span class="p">{</span>
+</span><span id="__span-7-100"><a id="__codelineno-7-100" name="__codelineno-7-100" href="#__codelineno-7-100"></a>        <span class="c"># Wrong key, password mismatch, or the BIOS rejected the change.</span>
+</span><span id="__span-7-101"><a id="__codelineno-7-101" name="__codelineno-7-101" href="#__codelineno-7-101"></a>        <span class="c"># Settings not supported on this model are skipped and don't reach this branch.</span>
+</span><span id="__span-7-102"><a id="__codelineno-7-102" name="__codelineno-7-102" href="#__codelineno-7-102"></a>        <span class="nb">Write-TSLog</span> <span class="s2">"Failed to save BIOS settings: $saveResult"</span> <span class="n">-Level</span> <span class="n">ERROR</span>
+</span><span id="__span-7-103"><a id="__codelineno-7-103" name="__codelineno-7-103" href="#__codelineno-7-103"></a>        <span class="n">exit</span> <span class="n">1</span>
+</span><span id="__span-7-104"><a id="__codelineno-7-104" name="__codelineno-7-104" href="#__codelineno-7-104"></a>    <span class="p">}</span>
+</span><span id="__span-7-105"><a id="__codelineno-7-105" name="__codelineno-7-105" href="#__codelineno-7-105"></a><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<p>Both scripts write their output to the console, which a <strong>Run PowerShell Script</strong> step captures in <code>smsts.log</code>.</p>
+<h3 id="how-import-biossettingsps1-reads-the-result">How Import-BiosSettings.ps1 Reads the Result<a class="headerlink" href="#how-import-biossettingsps1-reads-the-result" title="Permanent link">#</a></h3>
+<p><code>Import-LnvWmiSettings</code> reports its outcome in the last line of its output, which starts with <code>Saving:</code>. The script captures the full output, writes it to <code>smsts.log</code>, and maps that line to an exit code:</p>
+<table>
+<thead>
+<tr>
+<th>Result from Import-LnvWmiSettings</th>
+<th>Meaning</th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Saving: Success</code></td>
+<td>Settings were changed and saved to the BIOS</td>
+<td><code>3010</code></td>
+</tr>
+<tr>
+<td><code>Saving: No settings modified.</code></td>
+<td>The BIOS already matches the .ini file</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Wrong passphrase, password mismatch, or a rejected change</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>A device that already has the settings returns <code>0</code>, so rerunning the task sequence is safe.</p>
+<p>A setting in the .ini file that doesn't exist on the device's model is skipped. The cmdlet logs it as <code>not found on this machine</code> and carries on with the rest of the file, so it doesn't affect the exit code.</p>
+<h2 id="build-the-child-task-sequence">Build the Child Task Sequence<a class="headerlink" href="#build-the-child-task-sequence" title="Permanent link">#</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/ChildTS.jpg" data-desc-position="bottom"><img alt="Think BIOS Config child task sequence" src="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/ChildTS.jpg"></a></p>
+<h3 id="set-variables">Set Variables<a class="headerlink" href="#set-variables" title="Permanent link">#</a></h3>
+<p>Three <strong>Set Task Sequence Variable</strong> steps each set a variable to <code>True</code> when their WMI query condition returns a result. The groups later in the task sequence use these variables as conditions.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Variable</th>
+<th>WMI namespace</th>
+<th>Condition query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set isThink Variable</td>
+<td><code>isThink</code></td>
+<td><code>root\cimv2</code></td>
+<td><code>SELECT * FROM Win32_ComputerSystemProduct WHERE Version LIKE 'ThinkPad%' OR Version LIKE 'ThinkCentre%' OR Version LIKE 'ThinkStation%'</code></td>
+</tr>
+<tr>
+<td>Set inSDBM Variable</td>
+<td><code>inSDBM</code></td>
+<td><code>root\WMI</code></td>
+<td><code>SELECT * FROM Lenovo_SystemDeploymentBootMode WHERE CurrentSetting = 'Enable'</code></td>
+</tr>
+<tr>
+<td>Set isSvpSet Variable</td>
+<td><code>isSvpSet</code></td>
+<td><code>root\WMI</code></td>
+<td><code>SELECT PasswordState FROM Lenovo_BiosPasswordSettings WHERE (PasswordState = 2) OR (PasswordState = 3) OR (PasswordState = 6) OR (PasswordState = 7) OR (PasswordState = 66)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>PasswordState</code> values in the last query are the states that include a supervisor password.</p>
+<p>A variable is only created when its step's condition matches. On a device with no supervisor password, <code>PasswordState</code> is <code>0</code>, so <code>isSvpSet</code> doesn't exist. The <strong>Set Supervisor Password</strong> group checks for exactly that with <code>isSvpSet not exists</code>, so it runs only on devices without a supervisor password.</p>
+<h3 id="steps-and-conditions">Steps and Conditions<a class="headerlink" href="#steps-and-conditions" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step or group</th>
+<th>Type</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disable BitLocker</td>
+<td>Disable BitLocker</td>
+<td><code>_SMSTSInWinPE equals false</code></td>
+</tr>
+<tr>
+<td><strong>Think BIOS Config</strong> (group)</td>
+<td></td>
+<td><code>isThink equals True</code></td>
+</tr>
+<tr>
+<td><strong>SDBM Enabled</strong> (group)</td>
+<td></td>
+<td><code>inSDBM equals True</code></td>
+</tr>
+<tr>
+<td><strong>Set Supervisor Password</strong> (group)</td>
+<td></td>
+<td><code>isSvpSet not exists</code></td>
+</tr>
+<tr>
+<td>Set Initial Supervisor Password</td>
+<td>Run PowerShell Script</td>
+<td></td>
+</tr>
+<tr>
+<td>Restart Computer</td>
+<td>Restart Computer</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Set BIOS Settings</strong> (group)</td>
+<td></td>
+<td>None; the parent <strong>Think BIOS Config</strong> group's condition applies</td>
+</tr>
+<tr>
+<td>Import BIOS Settings File</td>
+<td>Run PowerShell Script</td>
+<td></td>
+</tr>
+<tr>
+<td>Restart Computer - Full OS</td>
+<td>Restart Computer</td>
+<td><code>_SMSTSInWinPE equals false</code></td>
+</tr>
+<tr>
+<td>Restart Computer - WinPE</td>
+<td>Restart Computer</td>
+<td><code>_SMSTSInWinPE equals true</code></td>
+</tr>
+<tr>
+<td>Resume Bitlocker</td>
+<td>Run Command Line</td>
+<td><code>_SMSTSInWinPE equals false</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two <strong>Run PowerShell Script</strong> steps use these settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Set Initial Supervisor Password</th>
+<th>Import BIOS Settings File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package</td>
+<td>Lenovo.BIOS.Config package</td>
+<td>Lenovo.BIOS.Config package</td>
+</tr>
+<tr>
+<td>Script name</td>
+<td><code>Set-Svp.ps1</code></td>
+<td><code>Import-BiosSettings.ps1</code></td>
+</tr>
+<tr>
+<td>PowerShell execution policy</td>
+<td>Bypass</td>
+<td>Bypass</td>
+</tr>
+<tr>
+<td>Success codes</td>
+<td><code>0 3010</code></td>
+<td><code>0 3010</code></td>
+</tr>
+</tbody>
+</table>
+<p>Exit code <code>3010</code> counts as success in a task sequence and doesn't restart the device, so each script is followed by its own <strong>Restart Computer</strong> step. After the settings import, the Full OS restart returns to the installed operating system and the WinPE restart returns to the boot image, so the parent task sequence continues where it left off.</p>
+<p><strong>Disable BitLocker</strong> suspends the BitLocker protectors on data drives first, then the OS drive, so the BIOS changes and restarts don't trigger BitLocker recovery. <strong>Resume Bitlocker</strong> is a <strong>Run Command Line</strong> step that runs <code>manage-bde -on %SystemDrive%</code> with success codes <code>0 3010</code> to turn protection back on. It assumes devices in the field already have an encrypted OS drive.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The BitLocker steps only run in the full OS. On a bare metal deployment the disk has just been formatted, so there is no BitLocker protection to suspend.</p>
+</div>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
+<p>Both scripts log to <code>smsts.log</code>, so CMTrace shows the outcome of each one.</p>
+<h3 id="set-initial-supervisor-password">Set Initial Supervisor Password<a class="headerlink" href="#set-initial-supervisor-password" title="Permanent link">#</a></h3>
+<p><code>Import-LnvPasswordChangeFile</code> reports each stage of the change. All three stages return <code>Success</code> and the script exits with <code>3010</code>. This run is from WinPE during a bare metal deployment, so the log is at <code>X:\Windows\TEMP\SMSTSLog\smsts.log</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/SetSvp.jpg" data-desc-position="bottom"><img alt="smsts.log showing the supervisor password stages returning Success" src="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/SetSvp.jpg"></a></p>
+<h3 id="import-bios-settings-file">Import BIOS Settings File<a class="headerlink" href="#import-bios-settings-file" title="Permanent link">#</a></h3>
+<p><code>Import-LnvWmiSettings</code> first confirms it found the encrypted password on the first line of <code>tbcsettings.ini</code>. It then logs a result for the settings it changed, followed by the <code>Saving:</code> line the script reads.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/SetBiosSettings.jpg" data-desc-position="bottom"><img alt="smsts.log showing changed BIOS settings, a skipped setting and Saving: Success" src="https://cdrt.github.io/mk_blog/img/2026/tbct_v2_configmgr_bios_settings/SetBiosSettings.jpg"></a></p>
+<p>Each logged line maps back to a line in <code>tbcsettings.ini</code>:</p>
+<table>
+<thead>
+<tr>
+<th>tbcsettings.ini</th>
+<th>smsts.log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyboardBeep,Disable</code></td>
+<td><code>KeyboardBeep Disable Success</code></td>
+</tr>
+<tr>
+<td><code>FingerprintPredesktopAuthentication,Disable</code></td>
+<td><code>FingerprintPredesktopAuthentication Disable Success</code></td>
+</tr>
+<tr>
+<td><code>UserPresenceSensing,Disable</code></td>
+<td><code>UserPresenceSensing Disable Success</code></td>
+</tr>
+<tr>
+<td><code>Allow3rdPartyUEFICA,Enable</code></td>
+<td><code>Allow3rdPartyUEFICA Enable Success</code></td>
+</tr>
+<tr>
+<td><code>WSD_HapticsTouchpad,Keep</code></td>
+<td><code>WSD_HapticsTouchpad Keep WSD_HapticsTouchpad not found on this machine</code></td>
+</tr>
+</tbody>
+</table>
+<p>The other settings in the file are BIOS defaults that already matched the device, so they weren't changed and don't appear in the log. <code>WSD_HapticsTouchpad</code> doesn't exist on this model and was skipped, and the import still finished with <code>Saving: Success</code> and exit code <code>3010</code>.</p>
+<h2 id="final-notes">Final Notes<a class="headerlink" href="#final-notes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>SDBM:</strong> The password group only runs while the device is booted in SDBM. A device that isn't in SDBM skips it and goes straight to the settings import.</li>
+<li><strong>Password match:</strong> <code>tbcsettings.ini</code> must contain the password the device has when the import runs. If the password step fails or the restart is skipped, the import fails with exit code <code>1</code> and the reason is in <code>smsts.log</code>.</li>
+<li><strong>Mixed models:</strong> Settings a model doesn't support are skipped, so one <code>tbcsettings.ini</code> can target several models. Check <code>smsts.log</code> for <code>not found on this machine</code> to see which settings a model skipped.</li>
+<li><strong>Retry limit:</strong> Repeated attempts with the wrong passphrase or password can trigger a "Security password retry count exceeded" prompt on the next boot. Validate both .ini files on one device first.</li>
+<li><strong>Passphrase storage:</strong> <code>$SecretKey</code> is plain text in each script. Restrict access to the package source and its distribution point content accordingly.</li>
+<li><strong>Content updates:</strong> After changing a script or .ini file, run <strong>Update Distribution Points</strong> on the package.</li>
+<li><strong>Testing:</strong> Validate the full sequence in a lab before production use.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://blog.lenovocdrt.com" target="_blank" rel="noopener">Lenovo Commercial Deployment Readiness Team</a><br><a href="#__consent" style="text-decoration:underline;">Change cookie settings</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+  
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences such as light and dark mode, as well as to measure anonymous usage data to determine effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" checked="">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked="">
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Reject</button>
+    
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tracking", "navigation.instant", "navigation.instant.progress", "navigation.expand", "navigation.path", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../js/open_in_new_tab.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

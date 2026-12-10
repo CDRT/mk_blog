@@ -20,6 +20,12 @@
 			</item>
 		-->
 		<item>
+			<title>Setting the Supervisor Password and Applying BIOS Settings in a ConfigMgr Task Sequence With the Think BIOS Config Tool V2</title>
+			<description>Using the Lenovo.BIOS.Config PowerShell module in a Configuration Manager child task sequence to set an initial BIOS supervisor password in System Deployment Boot Mode, then apply a Think BIOS Config Tool V2 settings file.</description>
+			<pubDate>Thu, 10 Dec 2026 12:00:00 EST</pubDate>
+			<link>https://blog.lenovocdrt.com/setting-the-supervisor-password-and-applying-bios-settings-in-a-configmgr-task-sequence-with-the-think-bios-config-tool-v2/</link>
+			</item>
+		<item>
 			<title>Deploying the Lenovo USB3.0 LAN Driver for Docks With Intune</title>
 			<description>Packaging the Lenovo USB3.0 LAN Driver for Docks, Adapters and Monitors as an Intune Win32 app, with registry detection rules and supersedence to remove the previous ThinkPad USB Ethernet Adapter Driver.</description>
 			<pubDate>Tue, 11 Nov 2026 12:00:00 EST</pubDate>
@@ -93,7 +99,7 @@
 			</item>
 		<item>
 			<title>Automate Partition Sizes When Using Windows 11 ISO</title>
-			<description>Updating the Windows 11 ISO file to automate partition sizes to accomodate OEM Tooling requirements.</description>
+			<description>Updating the Windows 11 ISO file to automate partition sizes to accommodate OEM Tooling requirements.</description>
 			<pubDate>Mon, 15 Sep 2025 09:00:00 EST</pubDate>
 			<link>https://blog.lenovocdrt.com/automate-partition-sizes-when-using-windows-11-iso/</link>
 			</item>
@@ -122,7 +128,7 @@
 			<link>https://blog.lenovocdrt.com/remediate-fibocom-fwswitchservice-on-devices-without-wwan-card</link>
 			</item>
         <item>
-			<title>Introducing: Lenovo Client Sripting Module 2.0.0</title>
+			<title>Introducing: Lenovo Client Scripting Module 2.0.0</title>
 			<description>Article describes our Lenovo.Client.Scripting PowerShell module and how to use it.</description>
 			<pubDate>Thu, 07 Nov 2024 13:44:01 EST</pubDate>
 			<link>https://blog.lenovocdrt.com/introducing-lenovo-client-scripting-module-200</link>
@@ -188,7 +194,7 @@
 			<link>https://blog.lenovocdrt.com/deploying-intel-me-firmware--updates-with-intune</link>
 			</item>
 		<item>
-			<title>Certifice-based BIOS Authentication</title>
+			<title>Certificate-based BIOS Authentication</title>
 			<description>How to leverage certificates instead of passwords with Lenovo WMI BIOS interface.</description>
 			<pubDate>Mon, 24 Jul 2023 16:13:00 EST</pubDate>
 			<link>https://blog.lenovocdrt.com/certificate-based-bios-authentication</link>
@@ -261,7 +267,7 @@
 			</item>
 		<item>
 			<title>ThinkShield secure wipe using Microsoft Endpoint Manager</title>
-			<description>How to envoke ThinkShield secure wipe using Configuration Manager</description>
+			<description>How to invoke ThinkShield secure wipe using Configuration Manager</description>
 			<pubDate>Wed, 08 Dec 2021 14:12:01 EST</pubDate>
 			<link>https://blog.lenovocdrt.com/thinkshield-secure-wipe</link>
 			</item>

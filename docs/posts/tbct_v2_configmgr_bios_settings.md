@@ -1,6 +1,6 @@
 ---
 date:
-    created: 2026-12-09
+    created: 2026-12-10
 authors:
     - Phil
 categories:
@@ -141,13 +141,13 @@ Set `$SecretKey` at the top of each script to the passphrase used when generatin
 ??? example "Set-Svp.ps1"
 
     ```powershell
-     "placeholder"
+    --8<-- "https://raw.githubusercontent.com/philjorgensen/ConfigMgr/main/OSD/Lenovo-BIOS-Config/Set-Svp.ps1"
     ```
 
 ??? example "Import-BiosSettings.ps1"
 
     ```powershell
-     "placeholder"
+    --8<-- "https://raw.githubusercontent.com/philjorgensen/ConfigMgr/main/OSD/Lenovo-BIOS-Config/Import-BiosSettings.ps1"
     ```
 
 Both scripts write their output to the console, which a **Run PowerShell Script** step captures in `smsts.log`.
